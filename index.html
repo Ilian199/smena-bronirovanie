@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Бронирование · Смена</title>
+<p id="status">Для входа откройте полную ссылку на демо из сообщения.</p>
+<script>
+const invite = new URLSearchParams(location.hash.slice(1)).get('demo');
+if (invite && /^[A-Za-z0-9_-]{32}$/.test(invite)) {
+  const target = new URL('https://smena-zal.niceoasis34.chatgpt.site/');
+  target.hash = new URLSearchParams({demo: invite}).toString();
+  document.getElementById('status').textContent = 'Открываем демо «Смены»…';
+  location.replace(target.href);
+}
+</script>
+</html>
